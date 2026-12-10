@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stroke Prediction Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Stroke Prediction Form</h1>
+        <form method="POST">
+            <label>Gender:</label>
+            <select name="gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Age:</label>
+            <input type="number" name="age" step="0.1" required>
+
+            <label>Hypertension (0/1):</label>
+            <input type="number" name="hypertension" min="0" max="1" required>
+
+            <label>Heart Disease (0/1):</label>
+            <input type="number" name="heart_disease" min="0" max="1" required>
+
+            <label>Ever Married:</label>
+            <select name="ever_married">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label>Work Type:</label>
+            <select name="work_type">
+                <option value="Private">Private</option>
+                <option value="Self-employed">Self-employed</option>
+                <option value="Govt_job">Govt_job</option>
+                <option value="children">children</option>
+                <option value="Never_worked">Never_worked</option>
+            </select>
+
+            <label>Residence Type:</label>
+            <select name="Residence_type">
+                <option value="Urban">Urban</option>
+                <option value="Rural">Rural</option>
+            </select>
+
+            <label>Avg Glucose Level:</label>
+            <input type="number" name="avg_glucose_level" step="0.1" required>
+
+            <label>BMI:</label>
+            <input type="number" name="bmi" step="0.1" required>
+
+            <label>Smoking Status:</label>
+            <select name="smoking_status">
+                <option value="formerly smoked">formerly smoked</option>
+                <option value="never smoked">never smoked</option>
+                <option value="smokes">smokes</option>
+                <option value="Unknown">Unknown</option>
+            </select>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h2>{{ prediction }}</h2>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
